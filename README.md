@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Phasmophobia Fan Project
 
 A fan-made Phasmophobia reference website built using only HTML and CSS.
@@ -40,3 +41,4 @@ This project is a complete Phasmophobia guide with:
 ## License
 
 This repository is a fan project and is not affiliated with Kinetic Games.
+=======
