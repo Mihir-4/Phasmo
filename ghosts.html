@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All Phasmophobia ghosts — evidence, strengths, weaknesses, and unique signs. Includes a CSS-only evidence identifier tool.">
+  <title>Phasmophobia — Ghost Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .identifier-box {
+      background:linear-gradient(135deg, rgba(123,53,200,0.15), rgba(197,58,255,0.08));
+      border:1px solid rgba(123,53,200,0.35); border-radius:var(--radius);
+      padding:36px 40px; margin-bottom:50px; text-align:center;
+    }
+    .identifier-box h2 { font-family:'Cinzel',serif; font-size:1.5rem; font-weight:700; margin-bottom:8px; }
+    .identifier-box p  { font-size:0.88rem; color:var(--muted); margin-bottom:28px; }
+    .ghost-filter-section { position:relative; }
+    .filter-hint {
+      display:block; font-size:0.74rem; letter-spacing:1.5px; text-transform:uppercase;
+      color:var(--muted); margin-bottom:16px;
+    }
+    .result-count {
+      text-align:center; font-size:0.82rem; color:var(--muted);
+      margin-bottom:24px; letter-spacing:1px;
+    }
+    .clear-label {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:7px 18px; border-radius:99px; font-size:0.72rem;
+      letter-spacing:1.5px; text-transform:uppercase; font-weight:700;
+      border:1.5px solid var(--border2); color:var(--muted);
+      background:var(--surface); cursor:pointer; transition:var(--trans);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">Phasmophobia</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="maps.html">Maps</a>
+      <a href="difficulty.html">Difficulty</a>
+      <a href="ghosts.html" class="active">Ghosts</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="cursed.html">Cursed Items</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="eyebrow">&#128123; Paranormal Entities</span>
+    <h1>Ghost Gallery</h1>
+    <p>All 24 ghost types — evidence, strengths, weaknesses, and unique tells. Use the identifier below to find your ghost.</p>
+  </div>
+
+  <!-- ================================================
+       CSS-ONLY EVIDENCE IDENTIFIER
+       Using :has() — all checkboxes as siblings
+       ================================================ -->
+  <div class="section">
+
+    <!-- Hidden checkbox inputs — MUST be siblings of grid for :has() to work -->
+    <div class="ghost-filter-section" id="ghost-filter-section">
+
+      <!-- The hidden filter checkboxes -->
+      <input class="filter-inputs" type="checkbox" id="f-emf">
+      <input class="filter-inputs" type="checkbox" id="f-spirit">
+      <input class="filter-inputs" type="checkbox" id="f-uv">
+      <input class="filter-inputs" type="checkbox" id="f-orb">
+      <input class="filter-inputs" type="checkbox" id="f-writing">
+      <input class="filter-inputs" type="checkbox" id="f-dots">
+      <input class="filter-inputs" type="checkbox" id="f-freezing">
+
+      <!-- Identifier box with filter pills -->
+      <div class="identifier-box">
+        <h2>&#128270; Evidence Identifier</h2>
+        <p>Select the evidence you found — only matching ghosts will remain visible</p>
+        <span class="filter-hint">Click to toggle evidence</span>
+        <div class="filter-bar">
+          <label class="filter-pill fp-emf" for="f-emf" id="lbl-emf">
+            <span class="pill-dot"></span> EMF Level 5
+          </label>
+          <label class="filter-pill fp-spirit" for="f-spirit" id="lbl-spirit">
+            <span class="pill-dot"></span> Spirit Box
+          </label>
+          <label class="filter-pill fp-uv" for="f-uv" id="lbl-uv">
+            <span class="pill-dot"></span> Ultraviolet
+          </label>
+          <label class="filter-pill fp-orb" for="f-orb" id="lbl-orb">
+            <span class="pill-dot"></span> Ghost Orb
+          </label>
+          <label class="filter-pill fp-writing" for="f-writing" id="lbl-writing">
+            <span class="pill-dot"></span> Ghost Writing
+          </label>
+          <label class="filter-pill fp-dots" for="f-dots" id="lbl-dots">
+            <span class="pill-dot"></span> D.O.T.S.
+          </label>
+          <label class="filter-pill fp-freezing" for="f-freezing" id="lbl-freezing">
+            <span class="pill-dot"></span> Freezing Temps
+          </label>
+        </div>
+        <p style="font-size:0.76rem; color:var(--muted); margin-top:12px;">
+          &#128161; Selecting multiple evidences applies AND logic — only ghosts with ALL selected evidence are shown
+        </p>
+      </div>
+
+      <!-- ================================================
+           GHOST GRID — 24 GHOSTS
+           Classes: emf spirit uv orb writing dots freezing
+           ================================================ -->
+      <div class="ghost-grid">
+
+        <!-- SPIRIT: EMF5, Spirit Box, Ghost Writing -->
+        <div class="ghost-card emf spirit writing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Spirit.png" alt="Spirit" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Spirit</h3>
+            <p class="ghost-desc">The most common ghost type. Balanced and predictable — a good starting point for new investigators.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">No unique strength — well-rounded ghost</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Incense stops hunt for 180 sec (3× longer)</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Incense effect lasts far longer than normal</div>
+          </div>
+        </div>
+
+        <!-- WRAITH: EMF5, Spirit Box, D.O.T.S -->
+        <div class="ghost-card emf spirit dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Wraith.png" alt="Wraith" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Wraith</h3>
+            <p class="ghost-desc">Can teleport directly to a player anywhere in the map. Generates EMF 2 at the teleport destination.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Teleports directly to players instantly</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Will NEVER step in salt — key identifier</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Salt piles remain completely untouched</div>
+          </div>
+        </div>
+
+        <!-- PHANTOM: Spirit Box, UV, D.O.T.S -->
+        <div class="ghost-card spirit uv dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Phantom.png" alt="Phantom" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Phantom</h3>
+            <p class="ghost-desc">Looking at a Phantom drains sanity rapidly. Taking its photo makes it briefly disappear.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Causes rapid sanity drain on sight</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Taking its photo makes it temporarily vanish</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Sanity drops severely while it is visible during hunts</div>
+          </div>
+        </div>
+
+        <!-- POLTERGEIST: Spirit Box, UV, Ghost Writing -->
+        <div class="ghost-card spirit uv writing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Poltergeist.png" alt="Poltergeist" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Poltergeist</h3>
+            <p class="ghost-desc">Throws multiple objects at once with immense force. Powerless in a room with no objects.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Throws many items simultaneously with great force</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Almost powerless in empty rooms with no items</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Multiple objects thrown at once → massive sanity drop</div>
+          </div>
+        </div>
+
+        <!-- BANSHEE: UV, Ghost Orb, D.O.T.S -->
+        <div class="ghost-card uv orb dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Banshee.png" alt="Banshee" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Banshee</h3>
+            <p class="ghost-desc">Targets one specific player throughout the entire investigation — its "target" is hunted exclusively.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Only hunts its chosen target player</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Crucifix effective at 3.5m range (vs 3m)</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Unique wailing screech audible via Parabolic Mic near Ouija Board</div>
+          </div>
+        </div>
+
+        <!-- JINN: EMF5, UV, Freezing -->
+        <div class="ghost-card emf uv freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Jinn.png" alt="Jinn" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Jinn</h3>
+            <p class="ghost-desc">An ancient electrical spirit that moves at extreme speed when its target is far away and the breaker is on.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Very fast when target is 3+ metres away (breaker on)</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Turning off the breaker removes its speed boost</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Will never turn off the breaker itself — breaker always stays on</div>
+          </div>
+        </div>
+
+        <!-- MARE: Spirit Box, Ghost Orb, Ghost Writing -->
+        <div class="ghost-card spirit orb writing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Mare.png" alt="Mare" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Mare</h3>
+            <p class="ghost-desc">A nightmare entity that thrives in darkness. Aggressively turns off lights and hunts earlier when dark.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Hunts at 60% sanity when lights are off</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Lights on reduce hunt threshold to 40%</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Light bulbs shatter and turn off constantly; never turns lights on</div>
+          </div>
+        </div>
+
+        <!-- REVENANT: Ghost Orb, Ghost Writing, Freezing -->
+        <div class="ghost-card orb writing freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Revenant.png" alt="Revenant" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Revenant</h3>
+            <p class="ghost-desc">Terrifyingly fast when it spots a target. Agonisingly slow when roaming. Speed difference is extreme.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Double speed when it has a visual on a player</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Slowest ghost when roaming without a target</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Hunt speed dramatically different — crawl then sprint</div>
+          </div>
+        </div>
+
+        <!-- SHADE: EMF5, Ghost Writing, Freezing -->
+        <div class="ghost-card emf writing freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Shade.png" alt="Shade" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Shade</h3>
+            <p class="ghost-desc">Extremely shy — refuses to interact or hunt if any player is in the same room.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Almost never interacts when players are nearby</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Cannot start a hunt if ANY player is in its room</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Very little activity — evidence requires solo investigation</div>
+          </div>
+        </div>
+
+        <!-- DEMON: UV, Ghost Writing, Freezing -->
+        <div class="ghost-card uv writing freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Demon.png" alt="Demon" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Demon</h3>
+            <p class="ghost-desc">The most dangerous ghost. Can initiate hunts at any sanity level — even 100%.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Can hunt at any time, even at 100% sanity</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Crucifix range is 5 metres (vs 3m normal)</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Randomly initiates hunts with no sanity warning whatsoever</div>
+          </div>
+        </div>
+
+        <!-- YUREI: Ghost Orb, Freezing, D.O.T.S -->
+        <div class="ghost-card orb freezing dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Yurei.png" alt="Yurei" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Yurei</h3>
+            <p class="ghost-desc">Drains sanity at twice the normal rate simply by its presence. Rarely leaves its favourite room.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Double sanity drain when players are nearby</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Incense traps it in its favourite room temporarily</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Sanity drops alarmingly fast even with lights on</div>
+          </div>
+        </div>
+
+        <!-- ONI: EMF5, Freezing, D.O.T.S -->
+        <div class="ghost-card emf freezing dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Oni.png" alt="Oni" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Oni</h3>
+            <p class="ghost-desc">Japanese demon that becomes hyperactive when players are nearby — throws objects constantly.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Very frequent / forceful object interactions near players</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Always fully visible during hunts — never goes transparent</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Constant high-speed object throwing with large air-ball events</div>
+          </div>
+        </div>
+
+        <!-- YOKAI: Spirit Box, Ghost Orb, D.O.T.S -->
+        <div class="ghost-card spirit orb dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Yokai.png" alt="Yokai" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Yokai</h3>
+            <p class="ghost-desc">Provoked by talking. Will hunt at high sanity if voices are near. Nearly deaf during hunts.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Hunts at 80% sanity when nearby voices are present</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Can only hear players within 2.5m during hunts</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Hunts begin unusually early — even at high sanity team members</div>
+          </div>
+        </div>
+
+        <!-- HANTU: UV, Ghost Orb, Freezing -->
+        <div class="ghost-card uv orb freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Hantu.png" alt="Hantu" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Hantu</h3>
+            <p class="ghost-desc">A Malaysian cold spirit. Moves faster in cold rooms, slower in warm ones. Always shows freezing breath mid-hunt.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Very fast in cold temperatures (breaker off)</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Heat slows it significantly — keep the breaker on</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Always emits visible freezing breath during hunts, regardless of room temperature</div>
+          </div>
+        </div>
+
+        <!-- GORYO: EMF5, UV, D.O.T.S -->
+        <div class="ghost-card emf uv dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Goryo.png" alt="Goryo" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Goryo</h3>
+            <p class="ghost-desc">D.O.T.S. silhouette is ONLY visible through a video camera — never to the naked eye.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">D.O.T.S. only visible on camera — not to naked eye</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Almost never leaves its favourite room</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Only ghost whose D.O.T.S. silhouette appears on the CCTV/camera feed only</div>
+          </div>
+        </div>
+
+        <!-- MYLING: EMF5, UV, Ghost Writing -->
+        <div class="ghost-card emf uv writing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Myling.png" alt="Myling" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Myling</h3>
+            <p class="ghost-desc">A quiet Scandinavian child ghost. Very silent during hunts until extremely close.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Hunt audio only audible when very close to ghost</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Parabolic Mic detects more sounds than any other ghost</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Hunt footsteps inaudible from distance — gives very little warning</div>
+          </div>
+        </div>
+
+        <!-- ONRYO: Spirit Box, Ghost Orb, Freezing -->
+        <div class="ghost-card spirit orb freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Onryo.png" alt="Onryo" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Onryo</h3>
+            <p class="ghost-desc">A Japanese vengeful spirit that hunts when flames are extinguished — fire is its weakness and trigger.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Can hunt by blowing out a flame instead of low sanity</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">A lit flame nearby prevents it from hunting (like Crucifix)</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Hunts triggered by candle/fireplace snuffing, not just sanity</div>
+          </div>
+        </div>
+
+        <!-- THE TWINS: EMF5, Spirit Box, Freezing -->
+        <div class="ghost-card emf spirit freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/The Twins.png" alt="The Twins" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>The Twins</h3>
+            <p class="ghost-desc">Two entities interact from different rooms simultaneously — one decoys while the other attacks.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Two separate interaction zones in different rooms</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">One twin is slower, one faster than normal ghost speed</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Two separate EMF readings in different rooms at the same time</div>
+          </div>
+        </div>
+
+        <!-- RAIJU: EMF5, Ghost Orb, D.O.T.S -->
+        <div class="ghost-card emf orb dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Raiju.png" alt="Raiju" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Raiju</h3>
+            <p class="ghost-desc">Feeds on electronic equipment. Dramatically faster when active electronics are nearby.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Extremely fast near active electronic equipment</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Disrupts equipment from further range, making it detectable</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Equipment flickers and dies from a greater distance than normal</div>
+          </div>
+        </div>
+
+        <!-- OBAKE: EMF5, UV, Ghost Orb -->
+        <div class="ghost-card emf uv orb">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Obake.png" alt="Obake" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Obake</h3>
+            <p class="ghost-desc">A shapeshifter that leaves unique 6-fingered fingerprints under UV light — no other ghost does this.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-emf">EMF 5</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Shapeshifts during hunts — briefly changes ghost model</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">6% chance to leave unique 6-fingered UV handprint</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Count the UV fingerprint fingers — 6 fingers = Obake, guaranteed</div>
+          </div>
+        </div>
+
+        <!-- THE MIMIC: Spirit Box, UV, Freezing (+Orb fake) -->
+        <div class="ghost-card spirit uv freezing orb">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/The Mimic.png" alt="The Mimic" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>The Mimic</h3>
+            <p class="ghost-desc">Copies another ghost's abilities constantly, switching regularly. Always produces a false Ghost Orb.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-uv">Ultraviolet</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+              <span class="ev-pill ev-orb" style="opacity:0.6;">Ghost Orb ⚠</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Copies abilities of any ghost type, switches frequently</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Always has a Ghost Orb — a 4th evidence not in its real set</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Ghost Orb with UV+SpiritBox+Freezing → suspect The Mimic. Orb is always fake evidence here</div>
+          </div>
+        </div>
+
+        <!-- MOROI: Spirit Box, Ghost Writing, Freezing -->
+        <div class="ghost-card spirit writing freezing">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Moroi.png" alt="Moroi" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Moroi</h3>
+            <p class="ghost-desc">A vampiric drain spirit. Curses investigators it speaks to — they lose sanity much faster.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+              <span class="ev-pill ev-freezing">Freezing</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Curses Spirit Box users → double sanity drain rate</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Slow at high sanity — gets faster as players lose sanity</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Sanity falls extremely fast even with lights on after Spirit Box interaction</div>
+          </div>
+        </div>
+
+        <!-- DEOGEN: Spirit Box, Ghost Writing, D.O.T.S -->
+        <div class="ghost-card spirit writing dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Deogen.png" alt="Deogen" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Deogen</h3>
+            <p class="ghost-desc">Always knows your location. Charges at full speed then slows to a crawl when it gets very close.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-spirit">Spirit Box</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Always knows every player's exact location</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Slows to near-crawl speed when very close to target</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Responds to Spirit Box with heavy breathing sound (unique audio cue)</div>
+          </div>
+        </div>
+
+        <!-- THAYE: Ghost Orb, Ghost Writing, D.O.T.S -->
+        <div class="ghost-card orb writing dots">
+          <div class="ghost-card-img-wrap">
+            <img src="assets/ghosts/Thaye.png" alt="Thaye" class="ghost-card-photo">
+          </div>
+          <div class="ghost-card-body">
+            <h3>Thaye</h3>
+            <p class="ghost-desc">A demonic entity that ages with player presence — starts young and fierce, becomes slow and weak over time.</p>
+            <div class="ghost-evidence-row">
+              <span class="ev-pill ev-orb">Ghost Orb</span>
+              <span class="ev-pill ev-writing">Ghost Writing</span>
+              <span class="ev-pill ev-dots">D.O.T.S.</span>
+            </div>
+            <div class="ghost-sw">
+              <div class="ghost-sw-row strength"><span class="sw-icon">&#9651;</span><span class="sw-text">Hunt threshold of 75% when young — hunts at very high sanity</span></div>
+              <div class="ghost-sw-row weakness"><span class="sw-icon">&#9661;</span><span class="sw-text">Ages with player presence — becomes very slow and passive</span></div>
+            </div>
+            <div class="ghost-sign"><strong>&#128269; Sign:</strong> Ghost activity drops dramatically over time as it "ages"</div>
+          </div>
+        </div>
+
+      </div><!-- end ghost-grid -->
+    </div><!-- end ghost-filter-section -->
+  </div><!-- end section -->
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">Phasmophobia</span>
+      <p class="footer-tagline">A Phasmophobia fan project &nbsp;·&nbsp; For educational purposes only</p>
+      <div class="footer-team">
+        <span>Acharya Tirth</span><span class="footer-dot">·</span>
+        <span>Pandya Dhyey</span><span class="footer-dot">·</span>
+        <span>Kalal Kuldeep</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Phasmophobia Fan Project. All rights reserved to Kinetic Games.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

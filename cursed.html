@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="All 7 Phasmophobia cursed possessions — effects, how to use, and spawn locations on every map.">
+  <title>Phasmophobia — Cursed Possessions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">Phasmophobia</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="maps.html">Maps</a>
+      <a href="difficulty.html">Difficulty</a>
+      <a href="ghosts.html">Ghosts</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="cursed.html" class="active">Cursed Items</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <span class="eyebrow">&#128561; Cursed Possessions</span>
+    <h1>Cursed Objects</h1>
+    <p>Seven dangerous cursed possessions. One spawns randomly per contract at a fixed location. All increase ghost activity and risk. Use at your own peril.</p>
+  </div>
+
+  <!-- CURSED ITEMS GRID -->
+  <div class="section">
+    <h2 class="section-title"><span>All</span> Cursed Possessions</h2>
+    <div class="section-line"></div>
+    <div class="cursed-grid">
+
+      <!-- TAROT CARDS -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/TarotCards.png" alt="Tarot Cards">
+        <div class="cursed-card-body">
+          <h3>&#127183; Tarot Cards</h3>
+          <p>A deck of 10 mystical cards. Drawing a card triggers a random powerful effect — some beneficial, others instantly lethal. Each deck has limited draws before depleting.</p>
+          <p><strong>Cards &amp; Effects:</strong></p>
+          <ul style="font-size:0.78rem; color:var(--muted); line-height:2; padding-left:16px; list-style:disc;">
+            <li><strong style="color:var(--teal);">The Sun</strong> — Restores all players to 100% sanity</li>
+            <li><strong style="color:var(--teal);">The High Priestess</strong> — Revives a dead teammate</li>
+            <li><strong style="color:var(--teal);">The Hermit</strong> — Traps the ghost in its room briefly</li>
+            <li><strong style="color:var(--yellow);">The Tower</strong> — Triggers an immediate ghost event</li>
+            <li><strong style="color:var(--yellow);">Wheel of Fortune</strong> — Sanity +25% or -25% (random)</li>
+            <li><strong style="color:var(--red);">The Devil</strong> — Ghost event targets you specifically</li>
+            <li><strong style="color:var(--red);">The Moon</strong> — Drops your sanity to 0%</li>
+            <li><strong style="color:var(--red);">Death</strong> — Triggers an immediate 30-second hunt</li>
+            <li><strong style="color:var(--red);">The Hanged Man</strong> — Kills you instantly</li>
+            <li><strong style="color:var(--muted);">The Fool</strong> — Appears as another card but does nothing</li>
+          </ul>
+          <div class="cursed-warning">&#9888;&#65039; Drawing cards reduces sanity and triggers ghost events. The Fool card disguises as any other card.</div>
+        </div>
+      </div>
+
+      <!-- VOODOO DOLL -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/VoodooDoll.jpg" alt="Voodoo Doll">
+        <div class="cursed-card-body">
+          <h3>&#129695; Voodoo Doll (Pins)</h3>
+          <p>A crude doll with 10 pins. Each pin pushed triggers a ghost interaction. The heart pin at the centre immediately starts a hunt with no grace period.</p>
+          <p><strong>How to use:</strong> Pick it up and push individual pins. Each pin activates a ghost interaction — shaking, EMF, or ghostly events. Avoid the heart pin unless you are ready to hide immediately.</p>
+          <p><strong>Pin capacity:</strong> All 10 pins can be used. The last pin (heart) is always a hunt trigger.</p>
+          <div class="cursed-warning">&#9888;&#65039; HEART PIN = IMMEDIATE HUNT. If all other pins are used, the next push triggers the heart pin automatically.</div>
+        </div>
+      </div>
+
+      <!-- SUMMONING CIRCLE -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/Circle.jpg" alt="Summoning Circle">
+        <div class="cursed-card-body">
+          <h3>&#11835; Summoning Circle</h3>
+          <p>A pentagram drawn on the floor with 5 candles placed around it. Lighting all 5 candles summons the ghost at the circle, making it physically visible for a brief moment.</p>
+          <p><strong>How to use:</strong> Light 4 candles using a lighter. The ghost will become visible and stand near the circle. Light the 5th candle to complete the summon — a hunt IMMEDIATELY begins when the final candle is lit. Use the window before the 5th candle for evidence photos.</p>
+          <p><strong>Benefit:</strong> Forces the ghost model to appear — photograph it for bonus cash.</p>
+          <div class="cursed-warning">&#9888;&#65039; The hunt starts the instant the 5th candle is lit. Pre-position your hiding spot before completing the ritual.</div>
+        </div>
+      </div>
+
+      <!-- OUIJA BOARD -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/ouijaboard.png" alt="Ouija Board">
+        <div class="cursed-card-body">
+          <h3>&#128218; Ouija Board</h3>
+          <p>An ancient spirit talking board. Ask the ghost questions and it responds by moving the planchette. Each question drains sanity. Ending without saying "Goodbye" triggers a hunt.</p>
+          <p><strong>Questions you can ask:</strong></p>
+          <ul style="font-size:0.78rem; color:var(--muted); line-height:1.9; padding-left:16px; list-style:disc;">
+            <li><em>"Where are you?" / "What is your location?"</em> — Names the ghost room</li>
+            <li><em>"How old are you?"</em> — Returns an age number</li>
+            <li><em>"Where is the bone?"</em> — Points to bone location</li>
+            <li><em>"How many people are in this room?"</em> — Count</li>
+            <li><em>"Are you male / female?"</em> — Yes/No response</li>
+            <li><em>"Goodbye"</em> — Ends the session safely (board cracks)</li>
+          </ul>
+          <div class="cursed-warning">&#9888;&#65039; Always say "Goodbye" to close the board safely. Failure to do so triggers an immediate hunt.</div>
+        </div>
+      </div>
+
+      <!-- HAUNTED MIRROR -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/Mirror.jpg" alt="Haunted Mirror">
+        <div class="cursed-card-body">
+          <h3>&#129706; Haunted Mirror</h3>
+          <p>A cracked mirror that shows the ghost's current room location when looked into. Gazing into it drains sanity rapidly at ~20% per second.</p>
+          <p><strong>How to use:</strong> Pick up the mirror and look into it — a first-person view of the ghost's favourite room appears. This instantly reveals where the ghost is located without entering the building blindly.</p>
+          <p><strong>Warning:</strong> If your sanity drops to 0% while the mirror is in use, it shatters and a hunt begins immediately.</p>
+          <div class="cursed-warning">&#9888;&#65039; Use in short bursts — 2–3 seconds maximum per look. Never let your sanity hit 0% while using it.</div>
+        </div>
+      </div>
+
+      <!-- MONKEY PAW -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/Monkey_Paw..png" alt="Monkey Paw">
+        <div class="cursed-card-body">
+          <h3>&#129295; Monkey Paw</h3>
+          <p>A severed monkey hand that grants wishes — but every wish has a dark curse attached. The paw has a limited number of wishes before going inert.</p>
+          <p><strong>Wishes &amp; Curses:</strong></p>
+          <ul style="font-size:0.78rem; color:var(--muted); line-height:2; padding-left:16px; list-style:disc;">
+            <li><em>"I wish for activity"</em> → More ghost activity + Hunt triggered</li>
+            <li><em>"I wish to see the ghost"</em> → Ghost visible briefly + Blindness for 1 min</li>
+            <li><em>"I wish for sanity"</em> → All at 50% sanity + Exit doors locked</li>
+            <li><em>"I wish to find the ghost"</em> → Teleported to ghost room + Broken legs</li>
+            <li><em>"I wish to leave"</em> → Exit door unlocks + Lights permanently off</li>
+            <li><em>"I wish for life"</em> → Revives dead player + Revived at 0% sanity</li>
+          </ul>
+          <div class="cursed-warning">&#9888;&#65039; Every wish costs something. Never wish without knowing exactly what the curse will be.</div>
+        </div>
+      </div>
+
+      <!-- MUSIC BOX -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/MusicBox.jpg" alt="Music Box">
+        <div class="cursed-card-body">
+          <h3>&#127932; Music Box</h3>
+          <p>An antique music box that, when activated, lures the ghost towards it with a haunting melody. The ghost hums along as it approaches the box.</p>
+          <p><strong>How to use:</strong> Open the box — the ghost immediately begins moving toward it from anywhere on the map, humming as it comes. Witnesses can triangulate the ghost's location by the hum getting closer.</p>
+          <p><strong>Trigger conditions:</strong> If the ghost touches the box, a hunt begins immediately. If the box is thrown or it runs out of wind, a hunt also begins.</p>
+          <div class="cursed-warning">&#9888;&#65039; Never let the ghost reach the box. Set it down and flee once the humming is nearby. Throwing it also triggers a hunt.</div>
+        </div>
+      </div>
+
+      <!-- BONE (CURSED OBJECT) -->
+      <div class="cursed-card">
+        <img class="cursed-card-img" src="assets/cursed/Bones.png" alt="Bone">
+        <div class="cursed-card-body">
+          <h3>&#129460; Bone</h3>
+          <p>A human bone left behind by the ghost — a passive, non-interactive cursed object. No spawn effect is triggered just by being near it. It is always present somewhere on the map.</p>
+          <p><strong>How to find it:</strong> Search the map thoroughly — bones can be in cupboards, under furniture, in dark corners, or on shelves. They do not glow under UV but are often partially visible if you look carefully.</p>
+          <p><strong>Reward:</strong> Photographing the bone with the Photo Camera earns a <strong style="color:var(--yellow);">+$5 bonus</strong> per bone found. Recording it in your journal also rewards extra cash at mission end.</p>
+          <div class="cursed-warning">&#9888;&#65039; The bone does not trigger hunts or events — but finding and photographing it gives valuable bonus income. Always scan each room.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAP LOCATION SELECTOR -->
+  <div class="section" style="padding-top:0;">
+    <h2 class="section-title">Cursed Object <span>Spawn Locations</span></h2>
+    <div class="section-line"></div>
+    <p style="font-size:0.88rem; color:var(--muted); margin-bottom:28px; max-width:700px;">
+      Select a map to view the specific spawn locations where the cursed object can appear. Exactly <strong style="color:var(--text);">one</strong> cursed possession spawns per contract at a random fixed location.
+    </p>
+
+    <!-- CSS RADIO SELECTOR -->
+    <input class="map-radio" type="radio" id="ms-tanglewood" name="mapsel" checked>
+    <input class="map-radio" type="radio" id="ms-ridgeview"  name="mapsel">
+    <input class="map-radio" type="radio" id="ms-edgefield"  name="mapsel">
+    <input class="map-radio" type="radio" id="ms-willow"     name="mapsel">
+    <input class="map-radio" type="radio" id="ms-bleasdale"  name="mapsel">
+    <input class="map-radio" type="radio" id="ms-grafton"    name="mapsel">
+    <input class="map-radio" type="radio" id="ms-brownstone" name="mapsel">
+    <input class="map-radio" type="radio" id="ms-prison"     name="mapsel">
+    <input class="map-radio" type="radio" id="ms-sunny"      name="mapsel">
+    <input class="map-radio" type="radio" id="ms-maple"      name="mapsel">
+
+    <div class="map-tab-bar">
+      <label class="map-tab" for="ms-tanglewood">6 Tanglewood Dr</label>
+      <label class="map-tab" for="ms-ridgeview">10 Ridgeview Ct</label>
+      <label class="map-tab" for="ms-edgefield">42 Edgefield Rd</label>
+      <label class="map-tab" for="ms-willow">13 Willow St</label>
+      <label class="map-tab" for="ms-bleasdale">Bleasdale Farm</label>
+      <label class="map-tab" for="ms-grafton">Grafton Farm</label>
+      <label class="map-tab" for="ms-brownstone">Brownstone HS</label>
+      <label class="map-tab" for="ms-prison">Prison</label>
+      <label class="map-tab" for="ms-sunny">Sunny Meadows</label>
+      <label class="map-tab" for="ms-maple">Maple Lodge</label>
+    </div>
+
+    <div class="map-location-panels">
+      <!-- TANGLEWOOD -->
+      <div class="map-location-panel" id="ml-tanglewood">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Living Room</td><td>Coffee table near the sofa</td></tr>
+            <tr><td>Tarot Cards</td><td>Kitchen</td><td>Kitchen table surface</td></tr>
+            <tr><td>Voodoo Doll</td><td>Master Bedroom</td><td>Dresser top / bedside table</td></tr>
+            <tr><td>Voodoo Doll</td><td>Living Room</td><td>Bookshelf ledge</td></tr>
+            <tr><td>Summoning Circle</td><td>Basement</td><td>Basement floor, centre area</td></tr>
+            <tr><td>Summoning Circle</td><td>Garage</td><td>Garage floor near back wall</td></tr>
+            <tr><td>Ouija Board</td><td>Living Room</td><td>Floor beneath the coffee table</td></tr>
+            <tr><td>Ouija Board</td><td>Hallway</td><td>Floor near the front entrance</td></tr>
+            <tr><td>Haunted Mirror</td><td>Bathroom</td><td>Mounted on the bathroom wall</td></tr>
+            <tr><td>Haunted Mirror</td><td>Bedroom</td><td>Bedroom wall mirror</td></tr>
+            <tr><td>Monkey Paw</td><td>Kitchen</td><td>Kitchen counter near the sink</td></tr>
+            <tr><td>Monkey Paw</td><td>Garage</td><td>Garage shelf</td></tr>
+            <tr><td>Music Box</td><td>Master Bedroom</td><td>Dresser top</td></tr>
+            <tr><td>Music Box</td><td>Living Room</td><td>Shelf near the TV unit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RIDGEVIEW -->
+      <div class="map-location-panel" id="ml-ridgeview">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Kitchen</td><td>Kitchen table</td></tr>
+            <tr><td>Tarot Cards</td><td>Living Room</td><td>Coffee table</td></tr>
+            <tr><td>Voodoo Doll</td><td>Master Bedroom (upstairs)</td><td>Dresser top</td></tr>
+            <tr><td>Voodoo Doll</td><td>Child's Bedroom</td><td>Desk surface</td></tr>
+            <tr><td>Summoning Circle</td><td>Basement</td><td>Basement floor, open area</td></tr>
+            <tr><td>Ouija Board</td><td>Living Room</td><td>Floor by the armchair</td></tr>
+            <tr><td>Ouija Board</td><td>Upstairs Hallway</td><td>Hallway floor near stairs</td></tr>
+            <tr><td>Haunted Mirror</td><td>Master Bathroom</td><td>Above sink mirror</td></tr>
+            <tr><td>Monkey Paw</td><td>Kitchen</td><td>Dining table</td></tr>
+            <tr><td>Music Box</td><td>Living Room</td><td>Entertainment unit shelf</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- EDGEFIELD -->
+      <div class="map-location-panel" id="ml-edgefield">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Living Room</td><td>Coffee table / side table</td></tr>
+            <tr><td>Voodoo Doll</td><td>Bedroom</td><td>Dresser or bedside table</td></tr>
+            <tr><td>Summoning Circle</td><td>Utility Room / Hallway</td><td>Floor area away from furniture</td></tr>
+            <tr><td>Ouija Board</td><td>Living Room</td><td>Floor near couch</td></tr>
+            <tr><td>Haunted Mirror</td><td>Bathroom</td><td>Bathroom wall</td></tr>
+            <tr><td>Monkey Paw</td><td>Kitchen</td><td>Counter top</td></tr>
+            <tr><td>Music Box</td><td>Bedroom</td><td>Dresser or nightstand</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- WILLOW STREET -->
+      <div class="map-location-panel" id="ml-willow">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Ground Floor Living Room</td><td>Coffee table</td></tr>
+            <tr><td>Tarot Cards</td><td>Kitchen</td><td>Kitchen counter</td></tr>
+            <tr><td>Voodoo Doll</td><td>Master Bedroom (upstairs)</td><td>Dresser</td></tr>
+            <tr><td>Summoning Circle</td><td>Basement</td><td>Centre of basement floor</td></tr>
+            <tr><td>Ouija Board</td><td>Ground Floor</td><td>Hallway or living room floor</td></tr>
+            <tr><td>Haunted Mirror</td><td>Upstairs Landing</td><td>Hallway mirror</td></tr>
+            <tr><td>Monkey Paw</td><td>Kitchen</td><td>Kitchen table</td></tr>
+            <tr><td>Music Box</td><td>Upstairs Bedroom</td><td>Desk or dresser</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BLEASDALE -->
+      <div class="map-location-panel" id="ml-bleasdale">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Dining Room</td><td>Dining table centre</td></tr>
+            <tr><td>Tarot Cards</td><td>Master Bedroom</td><td>Bedside dresser</td></tr>
+            <tr><td>Voodoo Doll</td><td>Child's Room</td><td>On the floor near toys</td></tr>
+            <tr><td>Voodoo Doll</td><td>Sitting Room</td><td>Shelf or side table</td></tr>
+            <tr><td>Summoning Circle</td><td>Outbuilding / Barn</td><td>Barn floor, open area</td></tr>
+            <tr><td>Summoning Circle</td><td>Cellar / Lower Floor</td><td>Cellar floor</td></tr>
+            <tr><td>Ouija Board</td><td>Living Room / Lounge</td><td>Floor near the fireplace</td></tr>
+            <tr><td>Ouija Board</td><td>Dining Room</td><td>Floor under the dining table</td></tr>
+            <tr><td>Haunted Mirror</td><td>Master Bedroom</td><td>Wall mirror above dresser</td></tr>
+            <tr><td>Haunted Mirror</td><td>Hallway</td><td>Hallway wall</td></tr>
+            <tr><td>Monkey Paw</td><td>Kitchen</td><td>Kitchen counter / windowsill</td></tr>
+            <tr><td>Music Box</td><td>Sitting Room</td><td>Mantelpiece or side table</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- GRAFTON -->
+      <div class="map-location-panel" id="ml-grafton">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Kitchen / Dining Area</td><td>Table surface</td></tr>
+            <tr><td>Voodoo Doll</td><td>Bedroom</td><td>Dresser or cot area</td></tr>
+            <tr><td>Summoning Circle</td><td>Main Barn</td><td>Barn ground floor centre</td></tr>
+            <tr><td>Ouija Board</td><td>Ground Floor Room</td><td>Floor near furniture</td></tr>
+            <tr><td>Haunted Mirror</td><td>Upstairs Bedroom</td><td>Wall-mounted</td></tr>
+            <tr><td>Monkey Paw</td><td>Kitchen</td><td>Counter near window</td></tr>
+            <tr><td>Music Box</td><td>Living Area</td><td>Shelf or window ledge</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BROWNSTONE HIGH SCHOOL -->
+      <div class="map-location-panel" id="ml-brownstone">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Any Classroom</td><td>Teacher's desk surface</td></tr>
+            <tr><td>Tarot Cards</td><td>Library</td><td>Main reading table</td></tr>
+            <tr><td>Tarot Cards</td><td>Staff Room</td><td>Staff table</td></tr>
+            <tr><td>Voodoo Doll</td><td>Art Room</td><td>Art supply shelves</td></tr>
+            <tr><td>Voodoo Doll</td><td>Principal's Office</td><td>Office desk</td></tr>
+            <tr><td>Summoning Circle</td><td>Gymnasium</td><td>Gymnasium floor centre-court</td></tr>
+            <tr><td>Summoning Circle</td><td>Boiler Room</td><td>Boiler room floor</td></tr>
+            <tr><td>Ouija Board</td><td>Library</td><td>Library floor between shelves</td></tr>
+            <tr><td>Ouija Board</td><td>Hallway</td><td>Hallway floor corner</td></tr>
+            <tr><td>Haunted Mirror</td><td>Boys/Girls Bathroom</td><td>Above the sinks</td></tr>
+            <tr><td>Haunted Mirror</td><td>Staff Room</td><td>Wall mirror</td></tr>
+            <tr><td>Monkey Paw</td><td>Art Room</td><td>Supply shelf</td></tr>
+            <tr><td>Monkey Paw</td><td>Janitor's Closet</td><td>Shelf inside closet</td></tr>
+            <tr><td>Music Box</td><td>Music Classroom</td><td>Always present on teacher's desk here</td></tr>
+            <tr><td>Music Box</td><td>Library</td><td>Library table</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PRISON -->
+      <div class="map-location-panel" id="ml-prison">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Cafeteria</td><td>Cafeteria tables</td></tr>
+            <tr><td>Tarot Cards</td><td>Warden's Office</td><td>Warden's desk</td></tr>
+            <tr><td>Voodoo Doll</td><td>Cell Block</td><td>Cell shelf or cot</td></tr>
+            <tr><td>Voodoo Doll</td><td>Infirmary</td><td>Medical table / cabinet</td></tr>
+            <tr><td>Summoning Circle</td><td>Shower Block</td><td>Shower room floor</td></tr>
+            <tr><td>Summoning Circle</td><td>Yard Area</td><td>Outdoor yard floor</td></tr>
+            <tr><td>Ouija Board</td><td>Guard Room</td><td>Guard room floor</td></tr>
+            <tr><td>Ouija Board</td><td>Recreational Area</td><td>Recreation room floor</td></tr>
+            <tr><td>Haunted Mirror</td><td>Bathroom</td><td>Above communal sinks</td></tr>
+            <tr><td>Haunted Mirror</td><td>Warden's Suite</td><td>Private bathroom mirror</td></tr>
+            <tr><td>Monkey Paw</td><td>Infirmary</td><td>Infirmary shelf</td></tr>
+            <tr><td>Monkey Paw</td><td>Cafeteria</td><td>Cafeteria counter</td></tr>
+            <tr><td>Music Box</td><td>Guard Office</td><td>On the office desk</td></tr>
+            <tr><td>Music Box</td><td>Visitor Area</td><td>Visitor room table</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- SUNNY MEADOWS -->
+      <div class="map-location-panel" id="ml-sunny">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Patient Rooms</td><td>Bedside table / locker top</td></tr>
+            <tr><td>Tarot Cards</td><td>Staff Room</td><td>Breakroom table</td></tr>
+            <tr><td>Voodoo Doll</td><td>Patient Rooms</td><td>Patient room shelf</td></tr>
+            <tr><td>Voodoo Doll</td><td>Storage Room</td><td>Storage shelving</td></tr>
+            <tr><td>Summoning Circle</td><td>Chapel</td><td>Chapel floor (always here in full map)</td></tr>
+            <tr><td>Summoning Circle</td><td>Basement Corridors</td><td>Long corridor floor opening</td></tr>
+            <tr><td>Ouija Board</td><td>Chapel</td><td>Chapel floor near altar</td></tr>
+            <tr><td>Ouija Board</td><td>Corridor (Main Wing)</td><td>Long corridor end</td></tr>
+            <tr><td>Haunted Mirror</td><td>Patient Room Bathrooms</td><td>Bathroom wall</td></tr>
+            <tr><td>Haunted Mirror</td><td>Nurses' Station</td><td>Nurses' station wall or desk</td></tr>
+            <tr><td>Monkey Paw</td><td>Storage Rooms</td><td>Shelving inside storage</td></tr>
+            <tr><td>Monkey Paw</td><td>Nurses' Station</td><td>Station counter</td></tr>
+            <tr><td>Music Box</td><td>Recreation Room</td><td>Recreation room shelf/table</td></tr>
+            <tr><td>Music Box</td><td>Patient Rooms</td><td>Bedside table</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MAPLE LODGE -->
+      <div class="map-location-panel" id="ml-maple">
+        <table class="location-table">
+          <thead><tr><th>Cursed Item</th><th>Room</th><th>Precise Location</th></tr></thead>
+          <tbody>
+            <tr><td>Tarot Cards</td><td>Main Lodge</td><td>Lodge reception desk / table</td></tr>
+            <tr><td>Tarot Cards</td><td>Cabin Interiors</td><td>Cabin table surface</td></tr>
+            <tr><td>Voodoo Doll</td><td>Cabin Interiors</td><td>Cabin shelf or bed</td></tr>
+            <tr><td>Summoning Circle</td><td>Fire Pit Area</td><td>Ground near central fire pit</td></tr>
+            <tr><td>Summoning Circle</td><td>Lakeside Clearing</td><td>Clearing ground area</td></tr>
+            <tr><td>Ouija Board</td><td>Main Lodge</td><td>Lodge floor near entrance</td></tr>
+            <tr><td>Haunted Mirror</td><td>Lodge Bathroom</td><td>Lodge bathroom wall</td></tr>
+            <tr><td>Monkey Paw</td><td>Main Lodge</td><td>Lodge counter or shelf</td></tr>
+            <tr><td>Music Box</td><td>Main Lodge</td><td>Lodge mantelpiece / shelf</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- end map-location-panels -->
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-logo">Phasmophobia</span>
+      <p class="footer-tagline">A Phasmophobia fan project &nbsp;·&nbsp; For educational purposes only</p>
+      <div class="footer-team">
+        <span>Acharya Tirth</span><span class="footer-dot">·</span>
+        <span>Pandya Dhyey</span><span class="footer-dot">·</span>
+        <span>Kalal Kuldeep</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Phasmophobia Fan Project. All rights reserved to Kinetic Games.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
